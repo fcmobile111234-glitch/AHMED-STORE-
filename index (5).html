@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AHMED STORE | ستور أحمد</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #050a14;
+            --bg-card: #0c1629;
+            --bg-card-hover: #11203b;
+            --neon-blue: #00e5ff;
+            --neon-purple: #7c4dff;
+            --whatsapp-green: #25d366;
+            --text-main: #f0f6fc;
+            --text-muted: #8b949e;
+            --border-glow: rgba(0, 229, 255, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(0, 229, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(124, 77, 255, 0.08) 0%, transparent 40%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Header / Navbar */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(5, 10, 20, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-glow);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-en {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--neon-blue);
+            text-shadow: 0 0 12px rgba(0, 229, 255, 0.6);
+            letter-spacing: 1px;
+        }
+
+        .brand-ar {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-top: -4px;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-wa {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(37, 211, 102, 0.35);
+        }
+
+        .btn-wa:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(37, 211, 102, 0.6);
+        }
+
+        .btn-channel {
+            background: rgba(0, 229, 255, 0.1);
+            color: var(--neon-blue);
+            border: 1px solid var(--neon-blue);
+        }
+
+        .btn-channel:hover {
+            background: var(--neon-blue);
+            color: var(--bg-dark);
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 70px 5% 50px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 50px;
+            background: rgba(0, 229, 255, 0.12);
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-blue);
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 900;
+            line-height: 1.3;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: var(--neon-blue);
+            text-shadow: 0 0 18px rgba(0, 229, 255, 0.45);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            line-height: 1.7;
+            margin-bottom: 32px;
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .hero-btns .btn {
+            padding: 14px 28px;
+            font-size: 1.05rem;
+        }
+
+        /* Features Strip */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            margin: 20px auto 60px;
+            padding: 0 5%;
+        }
+
+        .feature-item {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        .feature-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--neon-blue);
+            margin-bottom: 5px;
+        }
+
+        .feature-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Services Section */
+        .section {
+            max-width: 1150px;
+            margin: 0 auto 70px;
+            padding: 0 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glow);
+            border-radius: 18px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            background: var(--bg-card-hover);
+            box-shadow: 0 12px 30px rgba(0, 229, 255, 0.15);
+            border-color: var(--neon-blue);
+        }
+
+        .card-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 14px;
+            background: rgba(0, 229, 255, 0.12);
+            color: var(--neon-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .card ul {
+            list-style: none;
+            margin-bottom: 24px;
+            color: var(--text-muted);
+        }
+
+        .card ul li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .card ul li::before {
+            content: "✦";
+            color: var(--neon-blue);
+            font-size: 0.85rem;
+        }
+
+        .card .btn-order {
+            width: 100%;
+            background: rgba(0, 229, 255, 0.12);
+            color: var(--neon-blue);
+            border: 1px solid var(--neon-blue);
+            padding: 12px;
+            border-radius: 12px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .card .btn-order:hover {
+            background: var(--neon-blue);
+            color: var(--bg-dark);
+        }
+
+        /* Quick Order Form */
+        .order-box {
+            background: linear-gradient(145deg, #0d192e, #08101e);
+            border: 1px solid var(--neon-blue);
+            border-radius: 20px;
+            padding: 35px;
+            max-width: 700px;
+            margin: 0 auto;
+            box-shadow: 0 0 35px rgba(0, 229, 255, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(5, 10, 20, 0.8);
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 12px rgba(0, 229, 255, 0.25);
+        }
+
+        /* Channel Banner */
+        .channel-banner {
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.15), rgba(124, 77, 255, 0.15));
+            border: 1px solid var(--border-glow);
+            border-radius: 20px;
+            padding: 40px 25px;
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto 60px;
+        }
+
+        .channel-banner h2 {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+        }
+
+        .channel-banner p {
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            font-size: 1.05rem;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 30px 5%;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer strong {
+            color: var(--neon-blue);
+        }
+
+        /* Floating WhatsApp Button */
+        .floating-wa {
+            position: fixed;
+            bottom: 22px;
+            left: 22px;
+            background: var(--whatsapp-green);
+            color: #fff;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+            text-decoration: none;
+            z-index: 999;
+            transition: transform 0.3s;
+        }
+
+        .floating-wa:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; }
+            .nav-actions .btn span { display: none; }
+            .order-box { padding: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="brand">
+            <span class="brand-en">AHMED STORE</span>
+            <span class="brand-ar">ستور أحمد</span>
+        </div>
+        <div class="nav-actions">
+            <a href="https://whatsapp.com/channel/0029VarV0XV6BIEgI5RbAm41" target="_blank" class="btn btn-channel">
+                🔔 <span>قناة الواتساب</span>
+            </a>
+            <a href="https://wa.me/201271308042" target="_blank" class="btn btn-wa">
+                💬 <span>تواصل الآن</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="badge">⚡ سرعة تنفيذ • ثقة وأمان • دعم متواصل</div>
+        <h1>مرحباً بك في <span>AHMED STORE</span></h1>
+        <p>وجهتك الأولى لشحن جميع الألعاب والتطبيقات، بيع وشراء حسابات الألعاب والاشتراكات، وتزويد خدمات السوشيال ميديا بأعلى جودة وأسرع تنفيذ.</p>
+        <div class="hero-btns">
+            <a href="https://wa.me/201271308042?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20AHMED%20STORE%D8%8C%20%D9%85%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D9%88%D8%A7%D9%84%D8%B7%D9%84%D8%A8" target="_blank" class="btn btn-wa">
+                📲 اطلب واستفسر عبر واتساب (01271308042)
+            </a>
+            <a href="#services" class="btn btn-channel">
+                🛍️ استكشف الخدمات
+            </a>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <div class="features">
+        <div class="feature-item">
+            <div class="feature-icon">⚡</div>
+            <div class="feature-title">أسرع تنفيذ</div>
+            <div class="feature-desc">تنفيذ فوري ومباشر لطلباتك بمجرد تأكيدها</div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">🛡️</div>
+            <div class="feature-title">ثقة وأمان 100%</div>
+            <div class="feature-desc">تعامل مضمون ووساطة آمنة بالكامل</div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">💎</div>
+            <div class="feature-title">عروض مستمرة</div>
+            <div class="feature-desc">باقات متنوعة تناسب جميع احتياجاتك</div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">🎧</div>
+            <div class="feature-title">دعم على مدار الساعة</div>
+            <div class="feature-desc">متواجدون للرد على استفساراتك عبر واتساب</div>
+        </div>
+    </div>
+
+    <!-- Services -->
+    <section id="services" class="section">
+        <div class="section-header">
+            <h2>خدمات ستور أحمد</h2>
+            <p>اختر الخدمة المطلوبة وتواصل معنا مباشرة لمعرفة التفاصيل والأسعار الحالية</p>
+        </div>
+
+        <div class="services-grid">
+            <!-- Card 1 -->
+            <div class="card">
+                <div>
+                    <div class="card-icon">🎮</div>
+                    <h3>شحن جميع الألعاب والتطبيقات</h3>
+                    <ul>
+                        <li>شحن جواهر فري فاير (Free Fire)</li>
+                        <li>شحن شدات ببجي موبايل (PUBG)</li>
+                        <li>شحن روبوكس (Roblox) وفيفا (FC Mobile)</li>
+                        <li>شحن عملات التطبيقات والبث المباشر</li>
+                    </ul>
+                </div>
+                <a href="https://wa.me/201271308042?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D8%B4%D8%AD%D9%86%20%D8%A7%D9%84%D8%A3%D9%84%D8%B9%D8%A7%D8%A8%20%D9%88%D8%A7%D9%84%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA" target="_blank" class="btn-order">
+                    استفسر واطلب عبر واتساب ⬅
+                </a>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card">
+                <div>
+                    <div class="card-icon">👑</div>
+                    <h3>بيع وشراء حسابات الألعاب والاشتراكات</h3>
+                    <ul>
+                        <li>بيع وشراء حسابات فري فاير وجميع الألعاب</li>
+                        <li>وساطة آمنة ومضمونة بين البائع والمشتري</li>
+                        <li>اشتراكات نتفليكس (Netflix) وشاهد وسبوتيفاي</li>
+                        <li>اشتراكات IPTV وجميع منصات الترفيه</li>
+                    </ul>
+                </div>
+                <a href="https://wa.me/201271308042?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%D8%A7%D8%AA" target="_blank" class="btn-order">
+                    استفسر واطلب عبر واتساب ⬅
+                </a>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card">
+                <div>
+                    <div class="card-icon">🚀</div>
+                    <h3>تزويد خدمات السوشيال ميديا</h3>
+                    <ul>
+                        <li>تزويد متابعين ولايكات ومشاهدات تيك توك</li>
+                        <li>خدمات إنستغرام وفيسبوك ويوتيوب</li>
+                        <li>زيادة التفاعل والمشاهدات بسرعة وأمان</li>
+                        <li>باقات مخصصة للحسابات والصفحات</li>
+                    </ul>
+                </div>
+                <a href="https://wa.me/201271308042?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B3%D9%88%D8%B4%D9%8A%D8%A7%D9%84%20%D9%85%D9%8A%D8%AF%D9%8A%D8%A7" target="_blank" class="btn-order">
+                    استفسر واطلب عبر واتساب ⬅
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Order Form -->
+    <section class="section">
+        <div class="section-header">
+            <h2>جهّز طلبك في ثواني</h2>
+            <p>حدد نوع الخدمة واكتب تفاصيل طلبك وسيتم تحويلك مباشرة إلى واتساب</p>
+        </div>
+
+        <div class="order-box">
+            <div class="form-group">
+                <label for="serviceType">اختر القسم:</label>
+                <select id="serviceType" class="form-control">
+                    <option value="شحن ألعاب وتطبيقات">شحن ألعاب وتطبيقات</option>
+                    <option value="بيع وشراء حسابات واشتراكات">بيع وشراء حسابات واشتراكات</option>
+                    <option value="تزويد خدمات سوشيال ميديا">تزويد خدمات سوشيال ميديا</option>
+                    <option value="استفسار عام">استفسار عام</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="orderDetails">تفاصيل الطلب أو الاستفسار:</label>
+                <input type="text" id="orderDetails" class="form-control" placeholder="مثال: شحن جواهر فري فاير / متابعين تيك توك...">
+            </div>
+            <button onclick="sendWhatsAppOrder()" class="btn btn-wa" style="width: 100%; padding: 14px; font-size: 1.05rem;">
+                📲 إرسال الطلب عبر واتساب الآن
+            </button>
+        </div>
+    </section>
+
+    <!-- Channel Banner -->
+    <div class="section">
+        <div class="channel-banner">
+            <h2>🔔 انضم لقناة AHMED STORE على واتساب</h2>
+            <p>تابع أحدث العروض اليومية، الحسابات المتاحة، ومسابقات ستور أحمد أول بأول</p>
+            <a href="https://whatsapp.com/channel/0029VarV0XV6BIEgI5RbAm41" target="_blank" class="btn btn-channel" style="padding: 14px 32px; font-size: 1.05rem;">
+                الدخول إلى قناة الواتساب الرسمية
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2026 <strong>AHMED STORE | ستور أحمد</strong></p>
+        <p style="margin-top: 6px;">للتواصل المباشر عبر واتساب: <strong>01271308042</strong></p>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/201271308042" target="_blank" class="floating-wa" title="تواصل واتساب">
+        💬
+    </a>
+
+    <script>
+        function sendWhatsAppOrder() {
+            const service = document.getElementById('serviceType').value;
+            const details = document.getElementById('orderDetails').value.trim();
+            let message = `السلام عليكم AHMED STORE، محتاج أستفسر بخصوص: ${service}`;
+            if (details) {
+                message += `
+التفاصيل: ${details}`;
+            }
+            const url = `https://wa.me/201271308042?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+
+</body>
+</html>
